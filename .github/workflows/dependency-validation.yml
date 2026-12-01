@@ -41,7 +41,9 @@ jobs:
           "$RUNNER_TEMP/dependency-audit/bin/pip" install pip-audit
           "$RUNNER_TEMP/dependency-audit/bin/pip-audit" \
             --strict --disable-pip --no-deps --vulnerability-service osv \
-            -r services/governance-api/requirements.txt \
+            -r services/governance-api/requirements.txt
+          "$RUNNER_TEMP/dependency-audit/bin/pip-audit" \
+            --strict --disable-pip --no-deps --vulnerability-service osv \
             -r services/mock-telemetry/requirements.txt
       - name: Build runtime images
         run: docker compose build
